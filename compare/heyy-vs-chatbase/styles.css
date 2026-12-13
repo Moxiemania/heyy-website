@@ -567,9 +567,12 @@ h1 {
 @keyframes illCloud { from { transform: translateX(-160px); } to { transform: translateX(160px); } }
 @media (prefers-reduced-motion: reduce) { .cmp-illus--v3 .ill-win, .cmp-illus--v3 .ill-cloud { animation: none; } }
 
-/* ═══ v4 illustration: two hot-air balloons carrying the logos ═══ */
-.cmp-illus--v4 .ill-balloon { animation: illBob 6s ease-in-out infinite; }
-.cmp-illus--v4 .ill-balloon.b2 { animation-delay: -3s; }
-.cmp-illus--v4 .ill-cloud { animation: illCloud linear infinite; }
-@keyframes illBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-@media (prefers-reduced-motion: reduce) { .cmp-illus--v4 .ill-balloon, .cmp-illus--v4 .ill-cloud { animation: none; } }
+/* ═══ v4 illustration: two shopfronts on one street, lamp with VS between ═══ */
+.cmp-illus--v4 .ill-sign { animation: illSwing 4s ease-in-out infinite; transform-box: view-box; transform-origin: 600px 236px; }
+.cmp-illus--v4 .ill-glow { animation: illCone 3s ease-in-out infinite; }
+@keyframes illSwing { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) { .cmp-illus--v4 .ill-sign, .cmp-illus--v4 .ill-glow { animation: none; } }
+
+/* ═══ Calmer hero background (all versions): one soft lilac wash, no peach/pink/sky mix ═══ */
+.cmp-hero--illus .st-glow--peach, .cmp-hero--illus .st-glow--pink, .cmp-hero--illus .st-glow--sky { display: none; }
+.cmp-hero--illus .st-glow--lilac { width: 110vw; height: 90%; left: -5vw; top: 4%; background: #E9E3FB; opacity: .9; }
