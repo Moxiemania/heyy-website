@@ -267,3 +267,80 @@ h1 {
 .st-rays { filter: blur(9px); opacity: .8; -webkit-mask: linear-gradient(180deg, #000 0%, rgba(0,0,0,.4) 55%, transparent 100%); mask: linear-gradient(180deg, #000 0%, rgba(0,0,0,.4) 55%, transparent 100%); }
 .st-rays::before { content: ""; position: absolute; inset: 0; clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
   background: repeating-linear-gradient(90deg, rgba(255,255,255,0) 0 26px, rgba(255,255,255,.8) 26px 34px, rgba(255,255,255,0) 34px 60px); }
+
+/* ═══ Hero life: channel orbit around Heyy, lone "website chat" bubble by Chatbase,
+   floating activity snippets, tile reflections, sparkles in the beam, VS glow ═══ */
+.cmp-hero--photo .tile-slot--left { isolation: isolate; }
+.orbit { position: absolute; inset: 0; pointer-events: none; }
+.ob {
+  position: absolute; left: 0; top: 0; width: calc(var(--u) * 48); height: calc(var(--u) * 48);
+  border-radius: 50%; display: grid; place-items: center;
+  background: rgba(255,255,255,.82); backdrop-filter: blur(8px);
+  box-shadow: 0 8px 20px rgba(80,60,120,.14), inset 0 0 0 1px rgba(255,255,255,.95);
+  will-change: transform;
+}
+.ob .chan, .ob svg { width: calc(var(--u) * 21); height: calc(var(--u) * 21); }
+.ob svg { color: #4A4B57; }
+.ob svg use, .lone svg use, .snip svg use { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.lone {
+  position: absolute; z-index: 2; right: calc(var(--u) * -54); top: calc(var(--u) * -30);
+  display: inline-flex; align-items: center; gap: calc(var(--u) * 7);
+  padding: calc(var(--u) * 8) calc(var(--u) * 13) calc(var(--u) * 8) calc(var(--u) * 9); border-radius: 999px;
+  background: rgba(255,255,255,.8); backdrop-filter: blur(8px);
+  box-shadow: 0 8px 20px rgba(80,60,120,.12), inset 0 0 0 1px rgba(255,255,255,.95);
+  font: 500 calc(var(--u) * 14) Inter, sans-serif; color: #6F7080; white-space: nowrap;
+  animation: bob 4.6s ease-in-out infinite;
+}
+.lone svg { width: calc(var(--u) * 17); height: calc(var(--u) * 17); }
+
+/* reflections in the glass */
+.cmp-hero--photo .tile { -webkit-box-reflect: below calc(var(--u) * 8) linear-gradient(180deg, transparent 62%, rgba(255,255,255,.32)); }
+
+/* VS: soft pulsing glow */
+.vs { isolation: isolate; }
+.vs__glow { position: absolute; inset: -60%; border-radius: 50%; z-index: -1; background: radial-gradient(closest-side, rgba(254,50,101,.26), rgba(254,50,101,0)); animation: glow 3.2s ease-in-out infinite; }
+@keyframes glow { 0%, 100% { transform: scale(.85); opacity: .55; } 50% { transform: scale(1.1); opacity: 1; } }
+
+/* sparkles rising through the beam */
+.st-sparkles { position: absolute; inset: 0; pointer-events: none; }
+.st-sparkles i {
+  position: absolute; left: var(--x); bottom: var(--shelf); width: var(--s); height: var(--s); border-radius: 50%;
+  background: #fff; box-shadow: 0 0 calc(var(--s) * 3) rgba(255,255,255,.95), 0 0 calc(var(--s) * 6) rgba(255,220,235,.8);
+  opacity: 0; animation: rise-sparkle var(--t) linear infinite; animation-delay: var(--dl);
+}
+@keyframes rise-sparkle { 0% { transform: translateY(0); opacity: 0; } 12% { opacity: .95; } 80% { opacity: .6; } 100% { transform: translateY(-58vh); opacity: 0; } }
+
+/* floating activity snippets on the wide flanks */
+.snips { position: absolute; inset: 0; pointer-events: none; display: none; }
+.snip {
+  position: absolute; display: flex; align-items: center; gap: 10px; width: 232px; padding: 11px 14px 11px 11px; border-radius: 16px;
+  background: rgba(255,255,255,.72); backdrop-filter: blur(12px);
+  box-shadow: 0 14px 34px rgba(80,60,120,.12), inset 0 0 0 1px rgba(255,255,255,.9);
+  font-size: 13px; color: #6F7080; animation: bob 5.5s ease-in-out infinite;
+}
+.snip > .chan { width: 30px; height: 30px; flex: none; }
+.snip div { display: grid; }
+.snip b { font: 600 13.5px Inter, sans-serif; color: var(--ink); }
+.snip small { font-size: 12px; color: #8A8B98; }
+.snip__ico { width: 32px; height: 32px; flex: none; border-radius: 10px; display: grid; place-items: center; background: #F1EFF6; color: #4A4B57; }
+.snip__ico--pink { background: #FFF0F4; color: #E0245A; }
+.snip__ico svg { width: 16px; height: 16px; }
+.snip--1 { left: 3.5%; top: 31%; animation-duration: 5.8s; }
+.snip--2 { left: 6.5%; top: 56%; animation-duration: 6.6s; animation-delay: -2s; }
+.snip--3 { right: 3.5%; top: 27%; animation-duration: 6.2s; animation-delay: -1s; }
+.snip--4 { right: 6.5%; top: 53%; animation-duration: 5.4s; animation-delay: -3s; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@media (min-width: 1240px) { .snips { display: block; } }
+
+@media (max-width: 760px) {
+  .lone { right: calc(var(--u) * -20); top: calc(var(--u) * -40); }
+  .st-sparkles i:nth-child(n+9) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lone, .snip, .vs__glow, .st-sparkles i { animation: none; }
+  .st-sparkles { display: none; }
+}
+.ob { width: calc(var(--u) * 54); height: calc(var(--u) * 54); }
+.ob .chan, .ob svg { width: calc(var(--u) * 23); height: calc(var(--u) * 23); }
+.cmp-hero--photo .tile { -webkit-box-reflect: below calc(var(--u) * 8) linear-gradient(180deg, transparent 72%, rgba(255,255,255,.16)); }
