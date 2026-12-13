@@ -522,3 +522,30 @@ h1 {
 .cmp-hero--photo { min-height: max(100svh, 950px); }
 @media (max-width: 760px) { .cmp-hero--photo { padding-bottom: 340px; } }
 @media (max-width: 760px) { .cmp-hero--photo { min-height: 0; } }
+
+/* ═══ Crisp-style hero, minimal: centred copy on top, a flat illustration across
+   the bottom — two people at one desk, each facing a monitor with a logo ═══ */
+.cmp-hero.cmp-hero--illus { min-height: 0; padding-bottom: calc(min(1200px, 100vw) * .35 + 10px); }
+.cmp-hero--illus .st-beam, .cmp-hero--illus .st-rays, .cmp-hero--illus .st-pool, .cmp-hero--illus .st-floor,
+.cmp-hero--illus .st-shelf, .cmp-hero--illus .st-sparkles { display: none; }
+.cmp-illus { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: min(1200px, 100vw); z-index: 1; pointer-events: none; }
+.cmp-illus svg { display: block; width: 100%; height: auto; }
+.cmp-illus .ill-logo { opacity: 0; animation: illIn .8s cubic-bezier(.2,.7,.2,1) .4s forwards; }
+.cmp-illus .ill-person { animation: illBreathe 5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.cmp-illus .ill-person + .ill-person { animation-delay: -2.5s; }
+@keyframes illIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes illBreathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@media (prefers-reduced-motion: reduce) { .cmp-illus .ill-logo { opacity: 1; animation: none; } .cmp-illus .ill-person { animation: none; } }
+@media (max-width: 760px) {
+  .cmp-hero.cmp-hero--illus { padding-bottom: 230px; }
+  .cmp-illus { width: 100vw; }
+  .cmp-illus svg { height: 220px; width: 100%; }
+}
+.cmp-illus { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%); }
+.cmp-illus .ill-city rect:not([fill="#fff"]) { opacity: .9; }
+@media (max-width: 760px) {
+  .cmp-hero.cmp-hero--illus { padding-bottom: 190px; overflow: hidden; }
+  .cmp-illus { width: 132vw; }
+  .cmp-illus svg { height: auto; }
+  .cmp-illus { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%); }
+}
