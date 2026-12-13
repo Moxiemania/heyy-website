@@ -577,8 +577,12 @@ h1 {
 .cmp-hero--illus .st-glow--peach, .cmp-hero--illus .st-glow--pink, .cmp-hero--illus .st-glow--sky { display: none; }
 .cmp-hero--illus .st-glow--lilac { width: 110vw; height: 90%; left: -5vw; top: 4%; background: #E9E3FB; opacity: .9; }
 
-/* ═══ v5 illustration: two delivery vans parked nose to nose ═══ */
-.cmp-illus--v5 .ill-van-body { animation: illIdle 1.6s ease-in-out infinite; }
-.cmp-illus--v5 .v2 .ill-van-body { animation-delay: -.8s; }
-@keyframes illIdle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
-@media (prefers-reduced-motion: reduce) { .cmp-illus--v5 .ill-van-body { animation: none; } }
+/* ═══ v5 illustration: two browser windows (websites with chat widgets) over a tech grid ═══ */
+.cmp-illus--v5 .ill-win-g { animation: illBob 6s ease-in-out infinite; }
+.cmp-illus--v5 .ill-win-g.w2 { animation-delay: -3s; }
+.cmp-illus--v5 .ill-chat { opacity: 0; animation: illChat 6s ease-in-out infinite; }
+.cmp-illus--v5 .w2 .ill-chat { animation-delay: -3s; }
+.cmp-illus--v5 .ill-float { animation: illBob 7s ease-in-out infinite; }
+@keyframes illBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes illChat { 0%, 12% { opacity: 0; transform: translateY(6px); } 22%, 80% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .cmp-illus--v5 .ill-win-g, .cmp-illus--v5 .ill-float { animation: none; } .cmp-illus--v5 .ill-chat { opacity: 1; animation: none; } }
