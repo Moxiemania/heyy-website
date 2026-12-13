@@ -558,3 +558,11 @@ h1 {
 @keyframes illFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @keyframes illCone { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .cmp-illus--v2 .ill-card, .cmp-illus--v2 .ill-cone { animation: none; } }
+
+/* ═══ v3 illustration: two towers with rooftop logo billboards ═══ */
+.cmp-illus--v3 .ill-win { animation: illWin 8s ease-in-out infinite; }
+.cmp-illus--v3 .ill-board { animation: none; }
+.cmp-illus--v3 .ill-cloud { animation: illCloud linear infinite; }
+@keyframes illWin { 0%, 100% { opacity: .95; } 45% { opacity: .95; } 55% { opacity: .4; } 85% { opacity: .4; } }
+@keyframes illCloud { from { transform: translateX(-160px); } to { transform: translateX(160px); } }
+@media (prefers-reduced-motion: reduce) { .cmp-illus--v3 .ill-win, .cmp-illus--v3 .ill-cloud { animation: none; } }
