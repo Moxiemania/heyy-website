@@ -403,3 +403,56 @@ h1 {
 }
 .wdg__head .wdg__status { font: 500 13px Inter, sans-serif; color: #4A4B57; } @media (max-width: 760px) { .wdg__head .wdg__status { font-size: 10px; } }
 @media (max-width: 760px) { .cmp-hero--photo { padding-bottom: 560px; } }
+
+/* ═══ Wireframe widgets: same structure and quality for both products;
+   only the logo and one accent colour tell them apart ═══ */
+.cmp-hero--photo .tile.wf {
+  width: 268px; height: auto; padding: 0; gap: 0; display: block; text-align: left;
+  border-radius: 20px; overflow: hidden; background: rgba(255,255,255,.92);
+  box-shadow: 0 24px 56px rgba(90,60,110,.14), 0 0 0 1.5px #E4E2EA, 0 0 0 7px rgba(255,255,255,.45);
+  -webkit-box-reflect: below 8px linear-gradient(180deg, transparent 80%, rgba(255,255,255,.14));
+}
+.wf--heyy { --acc: #FE3265; --acc-soft: #FFE3EA; }
+.wf--cb   { --acc: #2E2E33; --acc-soft: #E9E8EE; }
+.wf i, .wf b { display: block; }
+.wf__head { display: flex; align-items: center; gap: 10px; padding: 13px 14px; border-bottom: 1.5px dashed #E4E2EA; }
+.wf__head img { width: 30px; height: 30px; border-radius: 9px; flex: none; }
+.wf__lines { flex: 1; display: grid; gap: 6px; }
+.wf__lines i, .wf__msg i, .wf__card i, .snip__lines i { height: 7px; border-radius: 99px; background: #E6E4EC; }
+.wf__lines i:first-child { height: 8px; background: #D6D4DE; }
+.wf__dots { display: flex; gap: 4px; }
+.wf__dots i { width: 5px; height: 5px; border-radius: 50%; background: #D6D4DE; }
+.wf__body { display: grid; gap: 10px; padding: 16px 14px; }
+.wf__msg { display: grid; gap: 6px; width: 74%; padding: 10px 11px; border-radius: 13px; }
+.wf__msg--in { justify-self: end; border: 1.5px solid #E4E2EA; border-bottom-right-radius: 4px; }
+.wf__msg--in i { margin-left: auto; }
+.wf__msg--out { justify-self: start; background: var(--acc-soft); border-bottom-left-radius: 4px; }
+.wf__msg--out i { background: color-mix(in srgb, var(--acc) 30%, #fff); }
+.wf__card { display: flex; align-items: center; gap: 9px; padding: 9px 10px; border-radius: 12px; border: 1.5px dashed #DAD8E2; }
+.wf__card b { width: 24px; height: 24px; border-radius: 7px; flex: none; background: var(--acc); opacity: .85; }
+.wf__card > span { flex: 1; display: grid; gap: 6px; }
+.wf__input { display: flex; align-items: center; gap: 8px; margin: 0 14px 14px; padding: 9px 10px; border-radius: 11px; border: 1.5px solid #E4E2EA; }
+.wf__input i { flex: 1; height: 7px; border-radius: 99px; background: #EEEDF2; }
+.wf__input b { width: 20px; height: 20px; border-radius: 6px; background: var(--acc); }
+
+/* pieces draw in one after another, identically on both sides */
+.wf .w1, .wf .w2, .wf .w3, .wf .w4 { opacity: 0; animation: wIn .5s cubic-bezier(.2,.7,.2,1) forwards; }
+.wf .w1 { animation-delay: .5s; } .wf .w2 { animation-delay: 1.2s; } .wf .w3 { animation-delay: 1.9s; } .wf .w4 { animation-delay: 2.6s; }
+@media (prefers-reduced-motion: reduce) { .wf .w1, .wf .w2, .wf .w3, .wf .w4 { opacity: 1; animation: none; } }
+
+/* side cards: neutral wireframes */
+.snip { width: 200px; gap: 11px; padding: 12px; border: 1.5px dashed rgba(200,196,212,.9); background: rgba(255,255,255,.6); }
+.snip .snip__ico { width: 30px; height: 30px; border-radius: 9px; background: #E6E4EC; }
+.snip__lines { flex: 1; display: grid; gap: 7px; }
+.snip__lines i:first-child { background: #D6D4DE; }
+
+@media (max-width: 760px) {
+  .cmp-hero--photo .tile.wf { width: calc((100vw - 76px) / 2); border-radius: 15px; box-shadow: 0 14px 32px rgba(90,60,110,.13), 0 0 0 1.5px #E4E2EA, 0 0 0 4px rgba(255,255,255,.45); }
+  .wf__head { padding: 9px; gap: 7px; } .wf__head img { width: 22px; height: 22px; border-radius: 6px; } .wf__dots { display: none; }
+  .wf__lines { gap: 4px; } .wf__lines i, .wf__msg i, .wf__card i { height: 5px; }
+  .wf__body { padding: 10px 9px; gap: 7px; } .wf__msg { padding: 7px 8px; gap: 4px; border-radius: 10px; }
+  .wf__card { padding: 6px 7px; gap: 6px; } .wf__card b { width: 16px; height: 16px; border-radius: 5px; } .wf__card > span { gap: 4px; }
+  .wf__input { margin: 0 9px 9px; padding: 6px 7px; } .wf__input b { width: 14px; height: 14px; border-radius: 4px; }
+  .cmp-hero--photo { padding-bottom: 500px; }
+}
+.cmp-hero--photo { min-height: max(100svh, 1120px); } @media (max-width: 760px) { .cmp-hero--photo { min-height: 0; padding-bottom: 560px; } }
