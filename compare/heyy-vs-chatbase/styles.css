@@ -576,3 +576,9 @@ h1 {
 /* ═══ Calmer hero background (all versions): one soft lilac wash, no peach/pink/sky mix ═══ */
 .cmp-hero--illus .st-glow--peach, .cmp-hero--illus .st-glow--pink, .cmp-hero--illus .st-glow--sky { display: none; }
 .cmp-hero--illus .st-glow--lilac { width: 110vw; height: 90%; left: -5vw; top: 4%; background: #E9E3FB; opacity: .9; }
+
+/* ═══ v5 illustration: two delivery vans parked nose to nose ═══ */
+.cmp-illus--v5 .ill-van-body { animation: illIdle 1.6s ease-in-out infinite; }
+.cmp-illus--v5 .v2 .ill-van-body { animation-delay: -.8s; }
+@keyframes illIdle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+@media (prefers-reduced-motion: reduce) { .cmp-illus--v5 .ill-van-body { animation: none; } }
