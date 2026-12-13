@@ -257,3 +257,25 @@ h2 { margin: 0; font-family: "Bricolage Grotesque", sans-serif; font-weight: 400
   .dock .btn { flex: 1; }
 }
 .dock .btn { white-space: nowrap; } @media (max-width: 760px) { .dock .btn { padding: 0 12px; font-size: 13.5px; } }
+
+/* ═══ Calm at rest, colour on hover (same idea as the banking page):
+   panels sit on a light grey with soft white glows, and bloom into their own
+   pastel when the visitor hovers the section ═══ */
+.art { background: var(--surface) !important; transition: background-color .5s ease, transform .35s ease; }
+.art::before, .art::after { background: #fff !important; opacity: .9; transition: background-color .5s ease, opacity .5s ease; }
+.art::after { background: #EDEBF2 !important; opacity: .7; }
+.reason:hover .art--sky, .intro:hover .art--sky { background: #EEF4FD !important; }
+.reason:hover .art--sky::before, .intro:hover .art--sky::before { background: #CFE2FB !important; opacity: 1; }
+.reason:hover .art--sky::after, .intro:hover .art--sky::after { background: #E3DCFA !important; opacity: 1; }
+.reason:hover .art--lilac, .intro:hover .art--lilac { background: #F2EFFC !important; }
+.reason:hover .art--lilac::before, .intro:hover .art--lilac::before { background: #DCD3FA !important; opacity: 1; }
+.reason:hover .art--lilac::after, .intro:hover .art--lilac::after { background: #F8D3E1 !important; opacity: 1; }
+.reason:hover .art--peach, .intro:hover .art--peach { background: #FDF1EC !important; }
+.reason:hover .art--peach::before, .intro:hover .art--peach::before { background: #FFD6C4 !important; opacity: 1; }
+.reason:hover .art--peach::after, .intro:hover .art--peach::after { background: #F9CADA !important; opacity: 1; }
+.reason:hover .art--rose, .intro:hover .art--rose { background: #FCEFF3 !important; }
+.reason:hover .art--rose::before, .intro:hover .art--rose::before { background: #F8C9D8 !important; opacity: 1; }
+.reason:hover .art--rose::after, .intro:hover .art--rose::after { background: #DCD5FB !important; opacity: 1; }
+.reason:hover .art, .intro:hover .art { transform: translateY(-4px); }
+@media (hover: none) { .art { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .art, .art::before, .art::after { transition: none; } .reason:hover .art, .intro:hover .art { transform: none; } }
