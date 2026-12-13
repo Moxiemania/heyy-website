@@ -456,3 +456,24 @@ h1 {
   .cmp-hero--photo { padding-bottom: 500px; }
 }
 .cmp-hero--photo { min-height: max(100svh, 1120px); } @media (max-width: 760px) { .cmp-hero--photo { min-height: 0; padding-bottom: 560px; } }
+
+/* smaller wireframe widgets (desktop) */
+.cmp-hero--photo { min-height: max(100svh, 1000px); }
+.cmp-hero--photo .tile.wf { width: 196px; border-radius: 16px; box-shadow: 0 18px 44px rgba(90,60,110,.13), 0 0 0 1.5px #E4E2EA, 0 0 0 5px rgba(255,255,255,.45); }
+.cmp-hero--photo .cmp-scene { gap: 36px; }
+.wf__head { padding: 10px 11px; gap: 8px; } .wf__head img { width: 24px; height: 24px; border-radius: 7px; }
+.wf__lines { gap: 5px; } .wf__lines i, .wf__msg i, .wf__card i { height: 6px; } .wf__lines i:first-child { height: 7px; }
+.wf__body { padding: 12px 11px; gap: 8px; } .wf__msg { padding: 8px 9px; gap: 5px; border-radius: 11px; }
+.wf__card { padding: 7px 8px; gap: 7px; border-radius: 10px; } .wf__card b { width: 19px; height: 19px; border-radius: 6px; } .wf__card > span { gap: 5px; }
+.wf__input { margin: 0 11px 11px; padding: 7px 8px; border-radius: 9px; } .wf__input b { width: 16px; height: 16px; border-radius: 5px; }
+@media (max-width: 760px) {
+  .cmp-hero--photo { min-height: 0; padding-bottom: 470px; }
+  .cmp-hero--photo .tile.wf { width: calc((100vw - 110px) / 2); }
+  .cmp-hero--photo .cmp-scene { gap: 10px; }
+  .wf__head { padding: 8px; gap: 6px; } .wf__head img { width: 20px; height: 20px; }
+  .wf__lines i, .wf__msg i, .wf__card i { height: 5px; }
+  .wf__body { padding: 9px 8px; gap: 6px; } .wf__msg { padding: 6px 7px; gap: 4px; }
+  .wf__card { padding: 5px 6px; } .wf__card b { width: 14px; height: 14px; }
+  .wf__input { margin: 0 8px 8px; padding: 5px 6px; } .wf__input b { width: 12px; height: 12px; }
+}
+.cmp-hero--photo { min-height: max(100svh, 1040px); } @media (max-width: 760px) { .cmp-hero--photo { min-height: 0; padding-bottom: 530px; } }
