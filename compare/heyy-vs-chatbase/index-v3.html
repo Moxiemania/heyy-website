@@ -59,6 +59,7 @@
   <div class="cmp-illus cmp-illus--v3" aria-hidden="true">
     <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice">
       <defs>
+        <filter id="ill-sh-vs" x="-150%" y="-150%" width="400%" height="420%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#5A3C6E" flood-opacity=".14"/></filter>
         <filter id="ill-sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#5A3C6E" flood-opacity=".16"/></filter>
         <linearGradient id="ill-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient>
       </defs>
@@ -136,7 +137,7 @@
       <rect class="ill-win" style="animation-delay:-2.3s" x="818" y="400" width="22" height="16" rx="3" fill="#fff" opacity="0.95"/>
       <rect x="730" y="150" width="8" height="28" fill="#A1BEEE"/><rect x="822" y="150" width="8" height="28" fill="#A1BEEE"/>
       <g class="ill-board"><rect x="702" y="58" width="156" height="96" rx="14" fill="#fff" filter="url(#ill-sh)"/><image class="ill-logo" href="chatbase-icon.svg" x="755.0" y="81.0" width="50" height="50"/></g>
-      <g class="ill-vs"><circle cx="600" cy="250" r="32" fill="#fff" filter="url(#ill-sh)"/><text x="600" y="258" text-anchor="middle" font-family="Bricolage Grotesque, Figtree, sans-serif" font-weight="700" font-size="21" fill="#5B4A8B">VS</text></g>
+      <g class="ill-vs"><circle cx="600" cy="250" r="32" fill="#fff" filter="url(#ill-sh-vs)"/><text x="600" y="258" text-anchor="middle" font-family="Bricolage Grotesque, Figtree, sans-serif" font-weight="700" font-size="21" fill="#5B4A8B">VS</text></g>
       <rect x="0" y="120" width="1200" height="300" fill="url(#ill-fade)"/>
     </svg>
   </div>
