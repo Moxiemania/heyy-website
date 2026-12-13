@@ -477,3 +477,48 @@ h1 {
   .wf__input { margin: 0 8px 8px; padding: 5px 6px; } .wf__input b { width: 12px; height: 12px; }
 }
 .cmp-hero--photo { min-height: max(100svh, 1040px); } @media (max-width: 760px) { .cmp-hero--photo { min-height: 0; padding-bottom: 530px; } }
+
+/* ═══ Two identical CSS laptops, each showing its own logo ═══ */
+.cmp-hero--photo { min-height: max(100svh, 1000px); }
+.cmp-hero--photo .cmp-scene { gap: 30px; align-items: flex-end; }
+.cmp-hero--photo .tile.lap {
+  --w: 300px; width: var(--w); height: auto; padding: 0; gap: 0; display: block;
+  background: none; box-shadow: none; border-radius: 0; overflow: visible;
+  -webkit-box-reflect: below 6px linear-gradient(180deg, transparent 82%, rgba(255,255,255,.14));
+}
+.lap__lid {
+  position: relative; width: 84%; margin: 0 auto; aspect-ratio: 16 / 10.4; padding: calc(var(--w) * .022);
+  border-radius: calc(var(--w) * .04) calc(var(--w) * .04) 4px 4px;
+  background: linear-gradient(180deg, #2A2A30, #1A1A1F);
+  box-shadow: 0 0 0 1.5px #3A3A42 inset, 0 24px 50px rgba(70,50,100,.22);
+}
+.lap__screen {
+  height: 100%; border-radius: calc(var(--w) * .016); display: grid; place-items: center; overflow: hidden; position: relative;
+  background: radial-gradient(120% 90% at 50% 20%, #FFFFFF, #F1EFF6 70%);
+}
+.lap__screen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(125deg, rgba(255,255,255,.55) 0 28%, transparent 28.5%); opacity: .5; pointer-events: none; }
+.lap__screen img { width: 30%; height: auto; border-radius: 22%; box-shadow: 0 12px 26px rgba(40,30,60,.16); }
+.lap--cb .lap__screen img { border-radius: 0; box-shadow: none; width: 26%; }
+.lap__cam { position: absolute; top: calc(var(--w) * .008); left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #45454E; }
+.lap__base {
+  position: relative; height: calc(var(--w) * .04); margin-top: -1px;
+  border-radius: 2px 2px calc(var(--w) * .03) calc(var(--w) * .03) / 2px 2px calc(var(--w) * .02) calc(var(--w) * .02);
+  background: linear-gradient(180deg, #F4F3F7 0%, #DCDAE3 55%, #B9B7C3 100%);
+  box-shadow: 0 1px 0 #fff inset, 0 10px 18px rgba(70,50,100,.18);
+}
+.lap__notch { position: absolute; top: 0; left: 50%; width: 16%; height: 38%; transform: translateX(-50%); border-radius: 0 0 6px 6px; background: linear-gradient(180deg, #CFCDD8, #E4E2EA); }
+
+/* logo fades up on load, identically on both */
+.lap__screen img { opacity: 0; transform: translateY(6px) scale(.94); animation: lapIn .7s cubic-bezier(.2,.7,.2,1) .5s forwards; }
+@keyframes lapIn { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lap__screen img { opacity: 1; transform: none; animation: none; } }
+
+@media (max-width: 760px) {
+  .cmp-hero--photo { min-height: 0; padding-bottom: 420px; }
+  .cmp-hero--photo .cmp-scene { gap: 8px; }
+  .cmp-hero--photo .tile.lap { --w: calc((100vw - 76px) / 2); }
+  .lap__cam { width: 3px; height: 3px; }
+}
+.cmp-hero--photo { min-height: max(100svh, 950px); }
+@media (max-width: 760px) { .cmp-hero--photo { padding-bottom: 340px; } }
+@media (max-width: 760px) { .cmp-hero--photo { min-height: 0; } }
