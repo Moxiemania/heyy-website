@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&family=Figtree:wght@400;500;600&family=Inter:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=10">
 <link rel="stylesheet" href="sections.css?v=3">
 </head>
 <body>
@@ -59,27 +59,29 @@
   <div class="cmp-scene" aria-hidden="true">
 
     <div class="tile-slot tile-slot--left">
-      <div class="orbit" aria-hidden="true">
-        <span class="ob"><i class="chan chan--wa"></i></span>
-        <span class="ob"><i class="chan chan--ig"></i></span>
-        <span class="ob"><i class="chan chan--ms"></i></span>
-        <span class="ob"><svg><use href="#i-mail"/></svg></span>
-        <span class="ob"><svg><use href="#i-chat"/></svg></span>
-        <span class="ob"><svg><use href="#i-phone"/></svg></span>
-      </div>
-      <div class="tile">
-        <img class="tile__icon tile__icon--heyy" src="heyy-icon.svg" alt="">
-        <span class="tile__name">Heyy</span>
+      <div class="tile wdg wdg--heyy">
+        <div class="wdg__head"><img src="heyy-icon.svg" alt=""><div><small class="wdg__status"><i class="dot"></i>AI Employee · online</small></div></div>
+        <div class="wdg__chans"><i class="chan chan--wa"></i><i class="chan chan--ig"></i><i class="chan chan--ms"></i><svg><use href="#i-mail"/></svg><svg><use href="#i-chat"/></svg><svg><use href="#i-phone"/></svg></div>
+        <div class="wdg__body">
+          <p class="m m--in w1">Can I book a demo for Tuesday?</p>
+          <p class="m m--out w2">Sure! Tuesday at 10:30 is free. Shall I book it?</p>
+          <p class="m m--in w3">Yes please</p>
+          <span class="wdg__act w4"><svg><use href="#i-cal"/></svg>Demo booked · Tue 10:30</span>
+        </div>
       </div>
     </div>
 
     <div class="vs"><i class="vs__glow"></i><span>VS</span></div>
 
     <div class="tile-slot tile-slot--right">
-      <span class="lone" aria-hidden="true"><svg><use href="#i-globe"/></svg><small>Website chat</small></span>
-      <div class="tile">
-        <img class="tile__icon" src="chatbase-icon.svg" alt="">
-        <span class="tile__name">Chatbase</span>
+      <div class="tile wdg wdg--cb">
+        <div class="wdg__head"><img src="chatbase-icon.svg" alt=""><div><small class="wdg__status"><svg><use href="#i-globe"/></svg>Website chatbot</small></div></div>
+        <div class="wdg__body">
+          <p class="m m--in w1">What are your opening hours?</p>
+          <p class="m m--bot w2">We're open 9am to 6pm, Monday to Friday.</p>
+          <p class="m m--in w3">Thanks!</p>
+        </div>
+        <div class="wdg__input w4"><span>Ask a question…</span><svg><use href="#i-send"/></svg></div>
       </div>
     </div>
   </div>
@@ -87,7 +89,7 @@
   <div class="snips" aria-hidden="true">
     <div class="snip snip--1"><i class="chan chan--ig"></i><div><b>Lead qualified</b><small>Instagram · 2s ago</small></div></div>
     <div class="snip snip--2"><span class="snip__ico"><svg><use href="#i-phone"/></svg></span><div><b>Missed call, called back</b><small>Voice · AI Employee</small></div></div>
-    <div class="snip snip--3"><span class="snip__ico snip__ico--pink"><svg><use href="#i-cal"/></svg></span><div><b>Demo booked</b><small>Tue 10:30 · WhatsApp</small></div></div>
+    <div class="snip snip--3"><span class="snip__ico snip__ico--pink"><svg><use href="#i-cal"/></svg></span><div><b>Payment reminder sent</b><small>WhatsApp · 312 paid</small></div></div>
     <div class="snip snip--4"><span class="snip__ico"><svg><use href="#i-check"/></svg></span><div><b>Order #4182 resolved</b><small>Email · handed to Sarah</small></div></div>
   </div>
 </section>
@@ -363,29 +365,6 @@
   const dock = document.querySelector('.dock');
   new IntersectionObserver(([e]) => dock.classList.toggle('show', !e.isIntersecting), { threshold: .15 }).observe(document.querySelector('.cmp-hero'));
 
-  // channel orbit around the Heyy tile: an ellipse, icons behind the tile on the
-  // far side and in front on the near side; pauses when the hero is off screen
-  (() => {
-    const orbit = document.querySelector('.orbit'); if (!orbit) return;
-    const obs = [...orbit.querySelectorAll('.ob')];
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let run = true, raf;
-    const place = t => {
-      const w = orbit.clientWidth, hh = orbit.clientHeight, s = obs[0].offsetWidth;
-      const rx = w * 1.18, ry = hh * 0.44, cx = w / 2, cy = hh * 0.5;
-      obs.forEach((el, i) => {
-        const a = t * 0.00022 + i * Math.PI * 2 / obs.length, sin = Math.sin(a);
-        const k = (sin + 1) / 2;                       // 0 far .. 1 near
-        el.style.transform = `translate(${cx + rx * Math.cos(a) - s / 2}px, ${cy + ry * sin - s / 2}px) scale(${0.72 + 0.28 * k})`;
-        el.style.zIndex = sin > 0 ? 3 : -1;
-        el.style.opacity = 0.55 + 0.45 * k;
-      });
-    };
-    const loop = t => { place(t); if (run) raf = requestAnimationFrame(loop); };
-    if (still) { place(900); return; }
-    raf = requestAnimationFrame(loop);
-    new IntersectionObserver(([e]) => { run = e.isIntersecting; cancelAnimationFrame(raf); if (run) raf = requestAnimationFrame(loop); }).observe(document.querySelector('.cmp-hero'));
-  })();
 </script>
 
 </body>
