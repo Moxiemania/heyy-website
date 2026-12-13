@@ -566,3 +566,10 @@ h1 {
 @keyframes illWin { 0%, 100% { opacity: .95; } 45% { opacity: .95; } 55% { opacity: .4; } 85% { opacity: .4; } }
 @keyframes illCloud { from { transform: translateX(-160px); } to { transform: translateX(160px); } }
 @media (prefers-reduced-motion: reduce) { .cmp-illus--v3 .ill-win, .cmp-illus--v3 .ill-cloud { animation: none; } }
+
+/* ═══ v4 illustration: two hot-air balloons carrying the logos ═══ */
+.cmp-illus--v4 .ill-balloon { animation: illBob 6s ease-in-out infinite; }
+.cmp-illus--v4 .ill-balloon.b2 { animation-delay: -3s; }
+.cmp-illus--v4 .ill-cloud { animation: illCloud linear infinite; }
+@keyframes illBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { .cmp-illus--v4 .ill-balloon, .cmp-illus--v4 .ill-cloud { animation: none; } }
