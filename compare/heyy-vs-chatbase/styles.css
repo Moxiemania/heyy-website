@@ -573,9 +573,8 @@ h1 {
 @keyframes illSwing { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 @media (prefers-reduced-motion: reduce) { .cmp-illus--v4 .ill-sign, .cmp-illus--v4 .ill-glow { animation: none; } }
 
-/* ═══ Calmer hero background (all versions): one soft lilac wash, no peach/pink/sky mix ═══ */
-.cmp-hero--illus .st-glow--peach, .cmp-hero--illus .st-glow--pink, .cmp-hero--illus .st-glow--sky { display: none; }
-.cmp-hero--illus .st-glow--lilac { width: 110vw; height: 90%; left: -5vw; top: 4%; background: #E9E3FB; opacity: .9; }
+/* Hero background: full colourful gradient (lilac / sky / peach / pink blooms) restored 2026-12-14 at the CTO's request.
+   The single-lilac "calm" override from Dec 13 was removed. */
 
 /* ═══ v5 illustration: two browser windows (websites with chat widgets) over a tech grid ═══ */
 .cmp-illus--v5 .ill-win-g { animation: illBob 6s ease-in-out infinite; }
