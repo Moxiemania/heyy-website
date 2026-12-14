@@ -569,3 +569,7 @@ h2 { font-size: clamp(34px, 4.4vw, 56px); line-height: 1.05; letter-spacing: -0.
 @media (max-width: 1080px) { .acc__item .journey__visual .card { width: 100%; max-width: 360px; } }
 .typing.done { display: none; }
 .acc__item[open]::before { content: none; }
+
+/* Header at tablet widths: tighter nav so "Resources" never touches "Login" and the button stays on one line */
+@media (max-width: 1000px) { .site-header__nav { gap: 20px; } .site-header__actions { gap: 14px; } .site-header__actions .btn { white-space: nowrap; } }
+@media (max-width: 860px) { .site-header__nav a:nth-child(4) { display: none; } }
