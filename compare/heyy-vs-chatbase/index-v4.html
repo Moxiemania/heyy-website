@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&family=Figtree:wght@400;500;600&family=Inter:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=27">
-<link rel="stylesheet" href="sections.css?v=3">
+<link rel="stylesheet" href="sections.css?v=10">
 </head>
 <body>
 
@@ -179,6 +179,63 @@
       </div>
     </div>
   </div>
+</section>
+
+<!-- ═══ COMPARISON TABLE ═══ -->
+<section id="at-a-glance" class="cmpt wrap reveal" aria-labelledby="cmpt-title">
+  <div class="cmpt__head">
+    <span class="kicker"><svg><use href="#i-swap"/></svg>At a glance</span>
+    <h2 id="cmpt-title">Heyy vs Chatbase, side by side</h2>
+    <p>Both help you answer customers with AI trained on your own content. Here is where they differ.</p>
+  </div>
+
+  <div class="cmpt__card">
+    <table class="cmpt__table">
+      <caption class="sr">Feature comparison of Heyy and Chatbase</caption>
+      <thead>
+        <tr style="--r:1">
+          <th scope="col" class="cmpt__feat"><span class="sr">Feature</span></th>
+          <th scope="col" class="cmpt__brand cmpt__brand--heyy"><img src="heyy-wordmark.svg" alt="Heyy"></th>
+          <th scope="col" class="cmpt__brand"><img src="chatbase-wordmark.svg" alt="Chatbase"></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr style="--r:2" class="cmpt__group"><th colspan="3" scope="rowgroup"><button type="button" class="cmpt__toggle" aria-expanded="true"><svg class="cmpt__chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Channels</button></th></tr>
+        <tr style="--r:3"><th scope="row">Website chat widget</th><td class="cmpt__icon"><svg class="ic ic--yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><circle cx="12" cy="12" r="12"/><path d="m7 12.3 3.3 3.2L17 8.8"/></svg></td><td class="cmpt__icon"><svg class="ic ic--yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><circle cx="12" cy="12" r="12"/><path d="m7 12.3 3.3 3.2L17 8.8"/></svg></td></tr>
+        <tr style="--r:4"><th scope="row">WhatsApp, Instagram &amp; Messenger</th><td><span>Native, in one shared inbox</span></td><td><span>Through integrations</span></td></tr>
+        <tr style="--r:5"><th scope="row">Email</th><td class="cmpt__icon"><svg class="ic ic--yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><circle cx="12" cy="12" r="12"/><path d="m7 12.3 3.3 3.2L17 8.8"/></svg></td><td class="cmpt__icon"><svg class="ic ic--no" viewBox="0 0 24 24" role="img" aria-label="No"><circle cx="12" cy="12" r="12"/><path d="m8.5 8.5 7 7m0-7-7 7"/></svg></td></tr>
+        <tr style="--r:6"><th scope="row">Voice: AI answers phone calls</th><td class="cmpt__icon"><svg class="ic ic--yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><circle cx="12" cy="12" r="12"/><path d="m7 12.3 3.3 3.2L17 8.8"/></svg></td><td class="cmpt__icon"><svg class="ic ic--no" viewBox="0 0 24 24" role="img" aria-label="No"><circle cx="12" cy="12" r="12"/><path d="m8.5 8.5 7 7m0-7-7 7"/></svg></td></tr>
+      </tbody>
+
+      <tbody>
+        <tr style="--r:7" class="cmpt__group"><th colspan="3" scope="rowgroup"><button type="button" class="cmpt__toggle" aria-expanded="true"><svg class="cmpt__chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>AI</button></th></tr>
+        <tr style="--r:8"><th scope="row">Trained on your website, docs &amp; FAQs</th><td class="cmpt__icon"><svg class="ic ic--yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><circle cx="12" cy="12" r="12"/><path d="m7 12.3 3.3 3.2L17 8.8"/></svg></td><td class="cmpt__icon"><svg class="ic ic--yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><circle cx="12" cy="12" r="12"/><path d="m7 12.3 3.3 3.2L17 8.8"/></svg></td></tr>
+        <tr style="--r:9"><th scope="row">Takes actions (qualify, book, update records)</th><td><span>AI Employees</span></td><td><span>AI Actions</span></td></tr>
+        <tr style="--r:10"><th scope="row">Same AI and memory across every channel</th><td><span>One AI Employee, all channels</span></td><td><span>Per connected channel</span></td></tr>
+      </tbody>
+
+      <tbody>
+        <tr style="--r:11" class="cmpt__group"><th colspan="3" scope="rowgroup"><button type="button" class="cmpt__toggle" aria-expanded="true"><svg class="cmpt__chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Team</button></th></tr>
+        <tr style="--r:12"><th scope="row">Shared inbox for your team</th><td><span>Built for teams</span></td><td><span>Chat logs and handoff</span></td></tr>
+        <tr style="--r:13"><th scope="row">Human handover with full context</th><td><span>Notes, assign, take over</span></td><td><span>Escalation options</span></td></tr>
+      </tbody>
+
+      <tbody>
+        <tr style="--r:14" class="cmpt__group"><th colspan="3" scope="rowgroup"><button type="button" class="cmpt__toggle" aria-expanded="true"><svg class="cmpt__chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Growth</button></th></tr>
+        <tr style="--r:15"><th scope="row">WhatsApp campaigns &amp; broadcasts</th><td class="cmpt__icon"><svg class="ic ic--yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><circle cx="12" cy="12" r="12"/><path d="m7 12.3 3.3 3.2L17 8.8"/></svg></td><td class="cmpt__icon"><svg class="ic ic--no" viewBox="0 0 24 24" role="img" aria-label="No"><circle cx="12" cy="12" r="12"/><path d="m8.5 8.5 7 7m0-7-7 7"/></svg></td></tr>
+        <tr style="--r:16"><th scope="row">Automated follow-ups</th><td><span>Automations</span></td><td><span>Via integrations</span></td></tr>
+      </tbody>
+
+      <tbody>
+        <tr style="--r:17" class="cmpt__group"><th colspan="3" scope="rowgroup"><button type="button" class="cmpt__toggle" aria-expanded="true"><svg class="cmpt__chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Getting started</button></th></tr>
+        <tr style="--r:18"><th scope="row">Free to start</th><td class="cmpt__icon"><svg class="ic ic--yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><circle cx="12" cy="12" r="12"/><path d="m7 12.3 3.3 3.2L17 8.8"/></svg></td><td class="cmpt__icon"><svg class="ic ic--yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><circle cx="12" cy="12" r="12"/><path d="m7 12.3 3.3 3.2L17 8.8"/></svg></td></tr>
+        <tr style="--r:19"><th scope="row">Setup time</th><td><span>Minutes</span></td><td><span>Minutes</span></td></tr>
+        <tr style="--r:20" class="cmpt__best"><th scope="row">Best for</th><td><span>Teams that sell and support across chat, social, email and phone</span></td><td><span>A website chatbot that answers from your content</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cmpt__note">Based on publicly available information, December 2026. Features and plans change, so check each product's site for the latest.</p>
 </section>
 
 <!-- ═══ REASONS ═══ -->
@@ -404,5 +461,14 @@
 
 </script>
 
+<script id="cmpt-toggle-js">
+  document.querySelectorAll('.cmpt__toggle').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var body = btn.closest('tbody'), open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      body.classList.toggle('is-closed', open);
+    });
+  });
+</script>
 </body>
 </html>
