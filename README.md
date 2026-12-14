@@ -12,6 +12,7 @@ industries/
   ecommerce/            AI Employees for E-commerce
   education/            AI Employees for Education
   real-estate/          AI Employees for Real Estate
+  government/           AI Employees for Government
 compare/
   heyy-vs-chatbase/     Heyy vs Chatbase (Chatbase alternative)
 ```
@@ -27,7 +28,7 @@ python3 -m http.server 8780
 Then open:
 
 - http://localhost:8780/industries/banking/index-photo.html
-- http://localhost:8780/industries/finance-insurance/ (also health-wellness, ecommerce, education, real-estate)
+- http://localhost:8780/industries/finance-insurance/ (also health-wellness, ecommerce, education, real-estate, government)
 - http://localhost:8780/compare/heyy-vs-chatbase/
 
 ## Adding a page
